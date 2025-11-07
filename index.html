@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8"> <!-- Corrigido -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tráfego Pago Descomplicado</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- 4. FONTE MONTSERRAT -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+/* 1. THE SETUP */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  /* 1. FUNDO AZUL MARINHO ESCURO */
+  background-color: #00001a; /* Azul super escuro para a área externa */
+  display: grid;
+  gap: 20px;
+  grid-template-columns: 1fr;
+  margin: 0;
+  min-height: 100vh;
+  padding: 20px 0;
+  place-items: center;
+}
+
+.slide-container {
+  align-items: center;
+  /* 1. FUNDO AZUL MARINHO ESCURO (DEGRADÊ) */
+  background-color: #000022; /* Azul base */
+  background-image: linear-gradient(135deg, #000033 0%, #00001a 100%);
+  border-radius: 8px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+  display: flex;
+  flex-direction: column;
+  height: 720px;
+  justify-content: center;
+  overflow: hidden;
+  padding: 60px;
+  position: relative;
+  width: 1280px;
+  border: 1px solid rgba(255, 215, 0, 0.2); /* Borda dourada sutil */
+}
+
+/* Efeito de iluminação sutil (removido para o novo design) */
+.slide-container::before,
+.slide-container::after {
+  display: none;
+}
+
+
+.slide-container>* {
+  position: relative;
+  z-index: 1;
+}
+
+/* 2. CONSISTENT TYPOGRAPHY (Dark Theme) */
+
+/* 4. FONTE MONTSERRAT */
+.slide-container h1,
+.slide-container h2,
+.slide-container h3,
+.slide-container p,
+.slide-container li,
+.slide-container .subtitle,
+.slide-container .number-label,
+.slide-container .legend li,
+.slide-container .chart-summary,
+.slide-container .bar .label,
+.slide-container th,
+.slide-container td,
+.slide-container .alternating-text-tile p,
+.slide-container .bleed-text-side p {
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* Headings Font */
+.slide-container h1,
+.slide-container h2,
+.slide-container h3 {
+  color: #FFFFFF; /* Texto branco */
+  font-weight: 700;
+  margin: 0;
+}
+
+/* Body Text Font */
+.slide-container p,
+.slide-container li,
+.slide-container .subtitle,
+.slide-container .number-label,
+.slide-container .legend li,
+.slide-container .chart-summary,
+.slide-container .bar .label,
+.slide-container th,
+.slide-container td,
+.slide-container .alternating-text-tile p,
+.slide-container .bleed-text-side p {
+  color: #E0E0E0; /* Texto cinza-claro */
+  font-weight: 400; /* Peso normal para leitura */
+}
+
+/* Consistent Font Sizes */
+.slide-container h1 {
+  font-size: 70px;
+  font-weight: 900; /* Mais pesado para título */
+}
+
+/* 3. ÍCONE DE CHAVE + TÍTULO */
+.slide-container .slide-title {
+  /* This is an h2 */
+  font-size: 40px;
+  font-weight: 700;
+  margin-bottom: 40px;
+  text-align: left;
+  width: 100%;
+  /* 2. COR DOURADA */
+  color: #FFD700; 
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.slide-container .slide-title .fa-key {
+    font-size: 32px; /* Tamanho do ícone */
+    opacity: 0.8;
+}
+
+.slide-container h3 {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+/* Unified body text size */
+.slide-container p,
+.slide-container li,
+.slide-container .subtitle,
+.slide-container .legend li,
+.slide-container .chart-summary,
+.slide-container .bar .label,
+.slide-container th,
+.slide-container td,
+.slide-container .alternating-text-tile p,
+.slide-container .bleed-text-side p {
+  font-size: 18px;
+  line-height: 1.6; /* Mais espaçado */
+}
+
+.slide-container .subtitle {
+  font-weight: 400;
+  margin: 20px auto;
+  color: #E0E0E0;
+  font-size: 24px;
+}
+
+.slide-container .content-area {
+  align-items: center;
+  display: flex;
+  flex-grow: 1;
+  justify-content: center;
+  width: 100%;
+}
+
+/* 3. LAYOUT DEFINITIONS */
+
+.title-layout {
+  text-align: center;
+}
+
+.title-layout h1 {
+  /* 2. COR DOURADA */
+  color: #FFD700; 
+}
+
+.two-column {
+  align-items: flex-start;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  width: 100%;
+}
+
+.two-column.tiled {
+  align-items: stretch;
+}
+
+.two-column.tiled>div {
+  background-color: rgba(255, 215, 0, 0.05); /* Fundo do tile sutil dourado */
+  border-radius: 12px;
+  border: 1px solid #FFD700; /* Borda Dourada */
+  padding: 40px;
+  text-align: center;
+}
+
+.two-column.tiled h3 {
+  /* 2. COR DOURADA */
+  color: #FFD700; 
+}
+
+.two-column ul {
+  list-style: disc;
+  margin: 0;
+  padding-left: 25px;
+}
+
+.two-column li {
+  margin-bottom: 15px;
+}
+
+.image-wrapper {
+  border-radius: 12px;
+  height: 350px;
+  overflow: hidden;
+  width: 100%;
+}
+
+.image-wrapper img {
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.two-column .image-wrapper img {
+  object-fit: contain;
+}
+
+.tiled-content {
+  align-items: stretch;
+  display: flex;
+  gap: 40px;
+  justify-content: center;
+  width: 100%;
+}
+
+.tile {
+  align-items: center;
+  background-color: rgba(255, 215, 0, 0.05); /* Fundo do tile sutil dourado */
+  border-radius: 12px;
+  border: 1px solid #FFD700; /* Borda Dourada */
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  justify-content: flex-start;
+  padding: 30px;
+  text-align: center;
+}
+
+.tile .icon {
+  /* 2. COR DOURADA */
+  color: #FFD700; 
+  font-size: 48px;
+  margin-bottom: 20px;
+}
+
+.tile h3 {
+    color: #FFD700; /* Dourado nos títulos dos tiles */
+}
+
+.bullet-list {
+  max-width: 900px;
+  width: 100%;
+}
+
+.bullet-list ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.bullet-list li {
+  gap: 15px;
+  margin-bottom: 20px;
+  padding-left: 40px;
+  position: relative;
+}
+
+.bullet-list i {
+  /* 2. COR DOURADA */
+  color: #FFD700; 
+  font-size: 24px;
+  left: 0;
+  margin-top: 5px;
+  position: absolute;
+  text-align: center;
+  top: 0;
+}
+
+.bullet-list li strong {
+  color: #FFFFFF; /* Branco */
+  font-weight: 700;
+}
+
+.image-tile {
+  flex: 1;
+  text-align: center;
+}
+
+.image-tile .image-wrapper {
+  height: 225px;
+  margin-bottom: 20px;
+}
+
+.highlight-numbers-layout>div:first-child {
+  flex: 0 0 40%;
+  text-align: center;
+}
+
+.highlight-numbers-layout .number {
+  /* 2. COR DOURADA */
+  color: #FFD700; 
+  font-size: 150px;
+  font-weight: 900;
+  font-family: 'Poppins', sans-serif;
+  line-height: 1;
+}
+
+.highlight-numbers-layout .number-label {
+  font-size: 24px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+/* Section Title */
+.section-title-layout {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: center;
+  text-align: center;
+  width: 100%;
+}
+
+.section-title-layout h2 {
+  font-size: 60px;
+  font-weight: 900;
+  margin-bottom: 20px;
+  color: #FFFFFF;
+}
+
+.section-title-layout p {
+  font-size: 22px;
+  margin: 0 auto;
+  max-width: 700px;
+  color: #E0E0E0;
+}
+
+.section-title-layout hr {
+  /* 2. COR DOURADA */
+  background-color: #FFD700; 
+  border: none;
+  height: 5px;
+  margin: 30px auto;
+  width: 100px;
+}
+
+/* Rounded Image Layout */
+.rounded-image-layout .image-wrapper {
+  border-radius: 50%;
+  flex-shrink: 0;
+  height: 350px;
+  width: 350px;
+  margin: 0 auto;
+  border: 4px solid #FFD700; /* Borda dourada na foto */
+}
+
+.rounded-image-layout .image-wrapper img {
+  object-fit: cover;
+}
+
+.rounded-image-layout.two-column {
+  /* Center items vertically */
+  align-items: center;
+}
+
+/* Q&A Layout */
+.qa-layout {
+  text-align: center;
+  width: 100%;
+  align-self: center;
+}
+
+.qa-layout h2 {
+  font-size: 80px;
+  font-weight: 900;
+  margin-bottom: 20px;
+  /* 2. COR DOURADA */
+  color: #FFD700; 
+}
+
+.qa-layout p {
+  font-size: 22px;
+  color: #FFFFFF;
+}
+
+.qa-layout .contact-info {
+  color: #E0E0E0;
+  font-size: 20px;
+  margin-top: 40px;
+}
+
+/* `Bleed_Image_Right` layout */
+.slide-container.bleed-image-layout {
+  align-items: start;
+  display: grid;
+  gap: 50px;
+  grid-template-columns: 1fr 1fr;
+  padding: 0;
+}
+
+.slide-container.bleed-image-layout>.content-container {
+  padding: 60px 0 60px 60px;
+}
+
+.slide-container.bleed-image-layout>.image-container {
+  height: 100%;
+  overflow: hidden;
+  width: 100%;
+}
+
+.slide-container.bleed-image-layout img.bleed-image-side {
+  border-radius: 0 8px 8px 0;
+  height: 100%;
+  max-width: 100%;
+  max-height: 720px;
+  object-fit: cover;
+  object-position: center;
+  width: 100%;
+}
+
+.slide-container.bleed-image-layout .bleed-text-side {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.slide-container.bleed-image-layout .bleed-text-side p {
+  color: #E0E0E0;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.slide-container.bleed-image-layout .bleed-text-side h3 {
+    /* 2. COR DOURADA */
+    color: #FFD700;
+}
+
+/* Estilo para placeholder de embed */
+.embed-placeholder {
+    width: 100%;
+    height: 400px;
+    background-color: rgba(0, 0, 0, 0.2); /* Fundo mais escuro */
+    border: 2px dashed #FFD700; /* Borda dourada */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #FFD700; /* Texto dourado */
+    font-family: 'Montserrat', sans-serif;
+    border-radius: 12px;
+    opacity: 0.6; /* Leve transparência */
+}
+    </style>
+</head>
+<body>
+<!-- Slide 1: Title_Slide -->
+<div class="slide-container" id="slide1">
+    <div class="title-layout">
+        <h1>Tráfego Pago Descomplicado</h1>
+        <p class="subtitle">Para Lojistas Locais de Santo Antônio da Patrulha</p>
+    </div>
+</div>
+
+<!-- Slide 2: Section_Title -->
+<div class="slide-container" id="slide2">
+    <div class="section-title-layout">
+        <hr>
+        <h2>O Alinhamento Inicial</h2>
+    </div>
+</div>
+
+<!-- Slide 3: Rounded_Image_and_Text -->
+<div class="slide-container" id="slide3">
+      <h2 class="slide-title">Quem Sou Eu?</h2>
+    <div class="content-area">
+        <div class="two-column rounded-image-layout">
+            <div>
+                <!-- Imagem de placeholder - substitua pela sua foto -->
+                <div class="image-wrapper"><img src="https://placehold.co/350x350/000033/FFD700?text=Sua+Foto&font=montserrat" alt="Foto profissional do palestrante"></div>
+            </div>
+            <div>
+                <h3>Meu Background</h3>
+                <p>Venho do mercado de lançamentos imobiliários (loteamentos), onde o foco é 100% em performance e geração de leads qualificados.</p>
+                <p style="color: #FFD700;"><strong>Meu Foco:</strong> Meio e Fundo de Funil.</p>
+                <p><strong>Meu Objetivo Hoje:</strong> Fazer vocês saírem daqui entendendo como usar essa ferramenta para vender mais, sem complicar.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 4: Styled_Bullet_Points-->
+<div class="slide-container" id="slide4">
+    <h2 class="slide-title">Quebrando Mitos (As Objeções)</h2>
+    <div class="content-area">
+        <div class="bullet-list">
+            <ul>
+                <li><i class="fa-solid fa-dollar-sign"></i> <strong>"Tráfego pago é muito caro / É só para empresa grande."</strong><br>Falso. Você começa com R$ 10 por dia. O controle é 100% seu.</li>
+                <li><i class="fa-solid fa-fire"></i> <strong>"Eu já tentei (impulsionei) e 'queimei' dinheiro."</strong><br>Provavelmente você "impulsionou" sem estratégia. Faltou funil e público.</li>
+                <li><i class="fa-solid fa-map-pin"></i> <strong>"Meu negócio é local, não preciso disso."</strong><br>Seu cliente está no Instagram. O tráfego permite que você apareça SÓ para quem está em SAP.</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 5: Two_Column_Tiled_Text -->
+<div class="slide-container" id="slide5">
+    <h2 class="slide-title">O Erro de 90%: O Mix de Marketing</h2>
+    <div class="content-area">
+        <div class="two-column tiled">
+            <div>
+                <h3>O Problema</h3>
+                <p>Não adianta pagar para trazer 1.000 pessoas para seu Insta se a "casa" está bagunçada. O tráfego pago só AMPLIFICA o que você já tem (bom ou ruim).</p>
+            </div>
+            <div>
+                <h3>A Solução (Os 4 Ps)</h3>
+                <p><strong>Produto:</strong> É bom?<br><strong>Preço:</strong> É justo?<br><strong>Praça:</strong> Seu Insta é organizado? Seu WhatsApp responde rápido?<br><strong>Promoção:</strong> SÓ AQUI entra o tráfego.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 6: Two_Column_Tiled_Text -->
+<div class="slide-container" id="slide6">
+    <h2 class="slide-title">Fundamentos: As Duas Mídias</h2>
+    <div class="content-area">
+        <div class="two-column tiled">
+            <div>
+                <h3>Google Ads (Intenção)</h3>
+                <p>A pessoa JÁ SABE que tem um problema e está PROCURANDO a solução.<br>Ex: "Troca de óleo em Santo Antônio da Patrulha".</p>
+            </div>
+            <div>
+                <h3>Meta Ads (Interrupção)</h3>
+                <p>A pessoa está rolando o feed para se entreter. Seu anúncio APARECE e gera o desejo.<br>Ex: O vestido novo da sua loja.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 7: Section_Title -->
+<div class="slide-container" id="slide7">
+    <div class="section-title-layout">
+        <hr>
+        <h2>Módulo 2: A Jornada do Cliente (O Funil)</h2>
+    </div>
+</div>
+
+<!-- Slide 8: Tiled_Text_With_Icons -->
+<div class="slide-container" id="slide8">
+    <h2 class="slide-title">O Funil (A Analogia da Loja Física)</h2>
+    <div class="content-area">
+        <div class="tiled-content">
+            <div class="tile"><div class="icon"><i class="fa-solid fa-users"></i></div><h3>Topo: A Calçada</h3><p>Pessoas passando na rua. Elas nem sabem que sua loja existe. (Impressão)</p></div>
+            <div class="tile"><div class="icon"><i class="fa-solid fa-eye"></i></div><h3>Meio: A Vitrine</h3><p>A pessoa PARA, olha a vitrine e decide ENTRAR na loja. (Clique, Visita ao Perfil, DM)</p></div>
+            <div class="tile"><div class="icon"><i class="fa-solid fa-shopping-cart"></i></div><h3>Fundo: O Caixa</h3><p>A pessoa experimenta, gosta e decide PASSAR O CARTÃO. (Venda, PIX)</p></div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 9: Image_Right_Text_Left -->
+<div class="slide-container" id="slide9">
+    <h2 class="slide-title">O Foco: Meio e Fundo de Funil</h2>
+    <div class="content-area">
+        <div class="two-column">
+            <div>
+                <div>
+                    <h3>Onde está o dinheiro?</h3>
+                    <p>Meu background (e o foco desta aula) não é em "viralizar" ou ganhar seguidores (Topo de Funil).</p>
+                    <p>O foco é em performance: falar com quem já parou na sua "vitrine" (Meio) e convencer quem está no "caixa" (Fundo).</p>
+                    <p>Vamos focar em transformar cliques em clientes.</p>
+                </div>
+            </div>
+            <div>
+                <div class="image-wrapper"><img src="http://googleusercontent.com/image_collection/image_retrieval/6433003658702054939" alt="Placeholder para um framework de funil de marketing"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 10: Section_Title -->
+<div class="slide-container" id="slide10">
+    <div class="section-title-layout">
+        <hr>
+        <h2>Módulo 3: O "Como Fazer"</h2>
+    </div>
+</div>
+
+<!-- Slide 11: Styled_Bullet_Points-->
+<div class="slide-container" id="slide11">
+    <h2 class="slide-title">Para Quem Anunciar? (Segmentação)</h2>
+    <div class="content-area">
+        <div class="bullet-list">
+            <ul>
+                <li><i class="fa-solid fa-street-view"></i> <strong>Público Frio (Interesses):</strong> Pessoas que não te conhecem, mas têm interesse no seu produto (Ex: "Moda Feminina", "Carros").</li>
+                <li><i class="fa-solid fa-heart"></i> <strong>Público Quente (Seu Ouro!):</strong> Pessoas que JÁ TE CONHECEM. (Quem visitou seu perfil, te mandou DM, está na sua lista de clientes).</li>
+                <li><i class="fa-solid fa-users-rays"></i> <strong>Público Semelhante (Lookalike):</strong> Pessoas parecidas com quem já comprou de você.</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 12: Highlighted_Numbers -->
+<div class="slide-container" id="slide12">
+    <h2 class="slide-title">O Foco do Lojista: Públicos Quentes</h2>
+    <div class="content-area">
+        <div class="two-column highlight-numbers-layout">
+            <div>
+                <div class="number">80%</div>
+                <div class="number-label">das vendas virá daqui</div>
+            </div>
+            <div>
+                <h3>Comece por aqui!</h3>
+                <p>É muito mais barato e fácil vender para quem já te conhece e confia em você.</p>
+                <p><strong>Seu foco deve ser em:</strong><br>
+                1. Visitantes do Perfil (Últimos 30 dias)<br>
+                2. Pessoas que enviaram DM (Últimos 90 dias)<br>
+                3. Sua Lista de Clientes (WhatsApp)</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 13: Two_Column_Tiled_Text -->
+<div class="slide-container" id="slide13">
+    <h2 class="slide-title">O Que Anunciar? (Objetivos de Campanha)</h2>
+    <div class="content-area">
+        <div class="two-column tiled">
+            <div>
+                <h3>Topo / Meio de Funil</h3>
+                <p><strong>Alcance:</strong> Mostrar sua marca para o máximo de pessoas em SAP.<br>
+                <strong>Tráfego:</strong> Levar pessoas para seu site ou WhatsApp.</p>
+            </div>
+            <div>
+                <h3>Fundo de Funil (FOCO!)</h3>
+                <p><strong>Mensagens (WhatsApp):</strong> O Meta vai buscar pessoas com MAIOR PROBABILIDADE de te chamar no WhatsApp.<br>
+                <strong>Vendas:</strong> Foco em quem compra no site.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 14: Bleed_Image_Right -->
+<div class="slide-container bleed-image-layout" id="slide14">
+    <div class="content-container">
+        <h2 class="slide-title">Como Medir? (KPIs)</h2>
+        <div class="content-area">
+            <!-- Text content area -->
+            <div class="bleed-text-side">
+                <h3>Chega de Métricas de Vaidade</h3>
+                <p>Curtidas e seguidores são legais, mas não pagam boletos.</p>
+                <p>Você precisa focar nas métricas que mostram se o seu investimento está voltando como dinheiro no caixa.</p>
+            </div>
+        </div>
+    </div>
+    <div class="image-container">
+        <img
+            class="bleed-image-side"
+            src="http://googleusercontent.com/image_collection/image_retrieval/7281215442533028164"
+            alt="Imagem abstrata de um dashboard de análise de dados">
+    </div>
+</div>
+
+<!-- Slide 15: Tiled_Text_With_Icons -->
+<div class="slide-container" id="slide15">
+    <h2 class="slide-title">KPIs que Realmente Importam</h2>
+    <div class="content-area">
+        <div class="tiled-content">
+            <div class="tile"><div class="icon"><i class="fa-solid fa-hand-pointer"></i></div><h3>CTR (Taxa de Clique)</h3><p>De 100 pessoas que viram, quantas clicaram? <br><strong>Isso mede se seu ANÚNCIO (foto/texto) é bom.</strong></p></div>
+            <div class="tile"><div class="icon"><i class="fa-solid fa-money-bill-wave"></i></div><h3>CPC (Custo por Clique)</h3><p>Quanto você pagou por cada "visita" (clique)? <br><strong>Isso mede o "preço da vitrine".</strong></p></div>
+            <div class="tile"><div class="icon"><i class="fa-solid fa-sack-dollar"></i></div><h3>CPA (Custo por Aquisição)</h3><p>Quanto custou cada VENDA ou cada CONVERSA no WhatsApp? <br><strong>Essa é a métrica mais importante.</strong></p></div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 16: Section_Title -->
+<div class="slide-container" id="slide16">
+    <div class="section-title-layout">
+        <hr>
+        <h2>Módulo 4: A Prova</h2>
+    </div>
+</div>
+
+<!-- Slide 17: Two_Column_Tiled_Text -->
+<div class="slide-container" id="slide17">
+    <h2 class="slide-title">Case: Fracasso vs. Sucesso</h2>
+    <div class="content-area">
+        <div class="two-column tiled">
+            <div>
+                <h3>Fracasso (O Impulso Vazio)</h3>
+                <p><strong>Ação:</strong> Impulsionar um post de "Bom dia" por R$ 50.<br>
+                <strong>Público:</strong> "Brasil todo".<br>
+                <strong>Resultado:</strong> 300 curtidas de pessoas do Acre, 0 vendas.</p>
+            </div>
+            <div>
+                <h3>Sucesso (O Funil Local)</h3>
+                <p><strong>Ação:</strong> Campanha de "Mensagens" (WhatsApp) por R$ 100.<br>
+                <strong>Público:</strong> Mulheres de SAP que visitaram o perfil nos últimos 14 dias.<br>
+                <strong>Resultado:</strong> 15 conversas, R$ 1.200 em vendas via PIX.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 18: Image_Right_Text_Left (Placeholder) -->
+<div class="slide-container" id="slide18">
+    <h2 class="slide-title">Espaço para seu Case Study</h2>
+    <div class="content-area">
+        <div class="two-column">
+            <div>
+                <div>
+                    <h3>Cases (Roupas / Auto)</h3>
+                    <p>Aqui você pode inserir um print de um gerenciador de anúncios, uma planilha de resultados ou um feedback de cliente.</p>
+                    <p>Mostre o antes e o depois, ou o resultado de uma campanha específica para a loja de roupas ou de auto.</p>
+                </div>
+            </div>
+            <div>
+                <div class="image-wrapper"><img src="http://googleusercontent.com/image_collection/image_retrieval/4045566403706915248" alt="Placeholder escrito 'Insira seu Case Study aqui'"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 19: Two_Column_Tiled_Text -->
+<div class="slide-container" id="slide19">
+    <h2 class="slide-title">O Teste A/B (Descomplicado)</h2>
+    <div class="content-area">
+        <div class="two-column tiled">
+            <div>
+                <h3>Anúncio A (Vídeo)</h3>
+                <p>Vídeo da peça de carro sendo instalada.<br><br><strong>Resultado:</strong> 5 DMs</p>
+            </div>
+            <div>
+                <h3>Anúncio B (Foto)</h3>
+                <p>Foto do mecânico explicando o serviço.<br><br><strong>Resultado:</strong> 15 DMs</p>
+            </div>
+        </div>
+        <p style="text-align: center; width: 100%; margin-top: 20px;">Você não "acha" qual anúncio é melhor. Você "testa" e deixa o público decidir.</p>
+    </div>
+</div>
+
+<!-- Slide 20: Section_Title -->
+<div class="slide-container" id="slide20">
+    <div class="section-title-layout">
+        <hr>
+        <h2>Resumo e Próximos Passos</h2>
+    </div>
+</div>
+
+<!-- Slide 21: Styled_Bullet_Points-->
+<div class="slide-container" id="slide21">
+    <h2 class="slide-title">Resumo Rápido (O que fazer amanhã)</h2>
+    <div class="content-area">
+        <div class="bullet-list">
+            <ul>
+                <li><i class="fa-solid fa-house-chimney"></i> <strong>1. Arrume a "Casa":</strong> Verifique seus 4 Ps. Seu atendimento no WhatsApp está rápido?</li>
+                <li><i class="fa-solid fa-fire-flame-curved"></i> <strong>2. Foque no Público QUENTE:</strong> Crie um público de quem visitou seu perfil ou te mandou DM.</li>
+                <li><i class="fa-brands fa-whatsapp"></i> <strong>3. Use o Objetivo de MENSAGENS:</strong> É o melhor para lojistas locais sem site.</li>
+                <li><i class="fa-solid fa-chart-line"></i> <strong>4. Meça o Custo por Venda (CPA):</strong> Gastei R$ 50 e vendi R$ 500? Ótimo!</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 22: Highlighted_Numbers -->
+<div class="slide-container" id="slide22">
+    <h2 class="slide-title">O Desafio da Semana</h2>
+    <div class="content-area">
+        <div class="two-column highlight-numbers-layout">
+            <div>
+                <div class="number">R$ 50</div>
+                <div class="number-label">Seu Primeiro Teste Real</div>
+            </div>
+            <div>
+                <h3>Mão na Massa</h3>
+                <p>Meu desafio para vocês: esta semana, peguem R$ 50.</p>
+                <p>Criem uma campanha com objetivo de <strong>MENSAGENS (WhatsApp)</strong> para o seu <strong>PÚBLICO QUENTE</strong> (visitantes do perfil 30d) e ofereçam algo de valor.</p>
+                <p>Depois, me contem o resultado.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 23: Q&A -->
+<div class="slide-container" id="slide23">
+    <div class="qa-layout">
+        <h2>Perguntas?</h2>
+        <p>Obrigado pela sua atenção.</p>
+        <div class="contact-info">
+            [Seu Instagram/Contato]
+        </div>
+    </div>
+</div>
+
+<!-- Slide 5: Section_Title (NEW) -->
+<div class="slide-container" id="slide5">
+    <div class="section-title-layout">
+        <hr>
+        <h2>O Mapa da Aula: As 7 Chaves</h2>
+        <p>Vamos destravar os 7 pilares para vender mais usando anúncios online.</p>
+    </div>
+</div>
+
+<!-- Slide 6: Section_Title (NEW) -->
+<div class="slide-container" id="slide6">
+    <div class="section-title-layout">
+        <hr>
+        <h2>A CHAVE MESTRA: O Funil de Marketing</h2>
+        <p>Tudo gira em torno disso. É a jornada do seu cliente, da descoberta à compra.</p>
+    </div>
+</div>
+
+<!-- Slide 7: Tiled_Text_With_Icons (Era Slide 8) -->
+<div class="slide-container" id="slide7">
+    <h2 class="slide-title">O Funil (A Analogia da Loja Física)</h2>
+    <div class="content-area">
+        <div class="tiled-content">
+            <div class="tile"><div class="icon"><i class="fa-solid fa-users"></i></div><h3>Topo: A Calçada</h3><p>Pessoas passando na rua. Elas nem sabem que sua loja existe. (Impressão)</p></div>
+            <div class="tile"><div class="icon"><i class="fa-solid fa-eye"></i></div><h3>Meio: A Vitrine</h3><p>A pessoa PARA, olha a vitrine e decide ENTRAR na loja. (Clique, Visita ao Perfil, DM)</p></div>
+            <div class="tile"><div class="icon"><i class="fa-solid fa-shopping-cart"></i></div><h3>Fundo: O Caixa</h3><p>A pessoa experimenta, gosta e decide PASSAR O CARTÃO. (Venda, PIX)</p></div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 8: Image_Right_Text_Left (Era Slide 9, agora é Placeholder) -->
+<div class="slide-container" id="slide8">
+    <h2 class="slide-title">O Funil na Prática (Seu Embed)</h2>
+    <div class="content-area">
+        <div class="two-column">
+            <div>
+                <div>
+                    <h3>O Foco da Aula</h3>
+                    <p>Vamos analisar cada etapa deste funil.</p>
+                    <p>Aqui você pode embedar sua planilha ou Excalidraw mostrando as métricas de cada etapa:</p>
+                    <ul style="color: #FFD700;">
+                        <li>Impressões</li>
+                        <li>Cliques (CTR)</li>
+                        <li>Visitas (Landing Page)</li>
+                        <li>Leads (CPL)</li>
+                        <li>Vendas (CPA / ROAS)</li>
+                    </ul>
+                </div>
+            </div>
+            <div>
+                <div class="embed-placeholder">
+                    <h3>[ Espaço para seu Embed ]<br>(Ex: Excalidraw, Planilha Google)</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 9: Two_Column_Tiled_Text (Era Slide 5) -->
+<div class="slide-container" id="slide9">
+    <h2 class="slide-title"><i class="fa-solid fa-key"></i>Chave 1: Os Fundamentos (O Mix de Marketing)</h2>
+    <div class="content-area">
+        <div class="two-column tiled">
+            <div>
+                <h3>O Problema</h3>
+                <p>Não adianta pagar para trazer 1.000 pessoas para seu Insta se a "casa" está bagunçada. O tráfego pago só AMPLIFICA o que você já tem (bom ou ruim).</p>
+            </div>
+            <div>
+                <h3>A Solução (Os 4 Ps)</h3>
+                <p><strong>Produto:</strong> É bom?<br><strong>Preço:</strong> É justo?<br><strong>Praça:</strong> Seu Insta é organizado? Seu WhatsApp responde rápido?<br><strong>Promoção:</strong> SÓ AQUI entra o tráfego.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 10: Two_Column_Tiled_Text (Era Slide 6) -->
+<div class="slide-container" id="slide10">
+    <h2 class="slide-title"><i class="fa-solid fa-key"></i>Chave 2: Onde Anunciar e Para Onde Levar</h2>
+    <div class="content-area">
+        <div class="two-column tiled">
+            <div>
+                <h3>Onde Anunciar? (As Mídias)</h3>
+                <p><strong>Google Ads (Intenção):</strong> A pessoa PROCURA ativamente.<br>Ex: "Troca de óleo SAP"</p>
+                <p><strong>Meta Ads (Interrupção):</strong> Você APARECE para a pessoa.<br>Ex: "Vestido novo (feed)"</p>
+            </div>
+            <div>
+                <h3>Para Onde Levar? (O Destino)</h3>
+                <p>O destino tem que ser congruente com o objetivo.</p>
+                <p><strong>WhatsApp:</strong> Melhor para venda consultiva (Loja local, Serviços).</p>
+                <p><strong>Landing Page:</strong> Melhor para capturar leads (Imóveis).</p>
+                <p><strong>Perfil do Insta:</strong> Para "aquecer" e ganhar seguidores.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 11: Bleed_Image_Right (NEW - Case 100%) -->
+<div class="slide-container bleed-image-layout" id="slide11">
+    <div class="content-container">
+        <h2 class="slide-title">Case de Planejamento (Chaves 1 e 2)</h2>
+        <div class="content-area">
+            <!-- Text content area -->
+            <div class="bleed-text-side">
+                <h3>Case: 100% Vendido em 1 Dia</h3>
+                <p>Quando os 4Ps (Chave 1) estão alinhados e o destino (Chave 2) está correto, o resultado é esse.</p>
+                <p>Aqui você pode embedar o vídeo do lançamento de terrenos que vendeu 100% em um dia.</p>
+                <p><strong>Planejamento:</strong> 4Ps, ICP, Benchmark e Fórmula de Lançamento.</p>
+            </div>
+        </div>
+    </div>
+    <div class="image-container">
+        <div class="embed-placeholder" style="height: 100%; border-radius: 0 8px 8px 0; border: none; opacity: 1;">
+            <h3 style="color: #FFD700; opacity: 0.6;">[ Espaço para seu Vídeo Embedado ]<br>(Case 100% Lotes Vendidos)</h3>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 12: Two_Column_Tiled_Text (Era Slide 13) -->
+<div class="slide-container" id="slide12">
+    <h2 class="slide-title"><i class="fa-solid fa-key"></i>Chave 3: Objetivos e Foco da Campanha</h2>
+    <div class="content-area">
+        <div class="two-column tiled">
+            <div>
+                <h3>Topo / Meio de Funil</h3>
+                <p><strong>Alcance:</strong> Mostrar sua marca para o máximo de pessoas em SAP.<br>
+                <strong>Tráfego:</strong> Levar pessoas para seu site ou WhatsApp.</p>
+            </div>
+            <div>
+                <h3>Fundo de Funil (FOCO!)</h3>
+                <p><strong>Mensagens (WhatsApp):</strong> O Meta vai buscar pessoas com MAIOR PROBABILIDADE de te chamar no WhatsApp.<br>
+                <strong>Vendas:</strong> Foco em quem compra no site.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 13: Styled_Bullet_Points (Era Slide 11) -->
+<div class="slide-container" id="slide13">
+    <h2 class="slide-title"><i class="fa-solid fa-key"></i>Chave 4: Segmentação Inteligente</h2>
+    <div class="content-area">
+        <div class="bullet-list">
+            <ul>
+                <li><i class="fa-solid fa-street-view"></i> <strong>Público Frio (Interesses):</strong> Pessoas que não te conhecem, mas têm interesse no seu produto (Ex: "Moda Feminina", "Carros").</li>
+                <li><i class="fa-solid fa-heart"></i> <strong>Público Quente (Seu Ouro!):</strong> Pessoas que JÁ TE CONHECEM. (Quem visitou seu perfil, te mandou DM, está na sua lista de clientes).</li>
+                <li><i class="fa-solid fa-users-rays"></i> <strong>Público Semelhante (Lookalike):</strong> Pessoas parecidas com quem já comprou de você.</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 14: Highlighted_Numbers (Era Slide 12) -->
+<div class="slide-container" id="slide14">
+    <h2 class="slide-title">O Foco do Lojista: Públicos Quentes</h2>
+    <div class="content-area">
+        <div class="two-column highlight-numbers-layout">
+            <div>
+                <div class="number">80%</div>
+                <div class="number-label">das vendas virá daqui</div>
+            </div>
+            <div>
+                <h3>Comece por aqui!</h3>
+                <p>É muito mais barato e fácil vender para quem já te conhece e confia em você.</p>
+                <p style="color: #FFD700;"><strong>Seu foco deve ser em:</strong><br>
+                1. Visitantes do Perfil (Últimos 30 dias)<br>
+                2. Pessoas que enviaram DM (Últimos 90 dias)<br>
+                3. Sua Lista de Clientes (WhatsApp)</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 15: Image_Right_Text_Left (NEW - Tabela Kotler) -->
+<div class="slide-container" id="slide15">
+    <h2 class="slide-title">Aprofundando no ICP (Kotler)</h2>
+    <div class="content-area">
+        <div class="two-column">
+            <div>
+                <div>
+                    <h3>Segmentação Detalhada</h3>
+                    <p>Para definir seu ICP (Ideal Customer Profile), usamos 4 níveis de segmentação.</p>
+                    <ul>
+                        <li><strong>Geográfica:</strong> Onde mora? (SAP, Rolante)</li>
+                        <li><strong>Demográfica:</strong> Idade, Gênero, Renda.</li>
+                        <li><strong>Psicográfica:</strong> Estilo de vida, Valores.</li>
+                        <li><strong>Comportamental:</strong> O que compra? Onde compra?</li>
+                    </ul>
+                </div>
+            </div>
+            <div>
+                <div class="embed-placeholder">
+                    <h3>[ Espaço para seu Print ]<br>(Tabela de Segmentação do Kotler)</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 16: Section_Title (NEW) -->
+<div class="slide-container" id="slide16">
+    <div class="section-title-layout">
+        <hr>
+        <h2 style="color: #FFD700;"><i class="fa-solid fa-key" style="margin-right: 20px; font-size: 50px;"></i>Chave 5: Anúncios que Convertem</h2>
+        <p>O criativo é o que faz a pessoa parar de rolar o feed.</p>
+    </div>
+</div>
+
+<!-- Slide 17: Two_Column_Tiled_Text (NEW - Case A/B Terrenos) -->
+<div class="slide-container" id="slide17">
+    <h2 class="slide-title">Case Teste A/B: Terrenos</h2>
+    <div class="content-area">
+        <div class="two-column tiled">
+            <div>
+                <h3>Anúncio A (Padrão)</h3>
+                <p>Anúncio bonito, profissional, com drone, arte do arquiteto.</p>
+                <p style="color: #FFD700; font-weight: 700; font-size: 20px;">Resultado: Custo por Lead (CPL) de R$ 35,00</p>
+            </div>
+            <div>
+                <h3>Anúncio B ("Ugly Ad")</h3>
+                <p>Vídeo "feio", filmado do celular, mostrando o terreno, falando de forma autêntica.</p>
+                <p style="color: #FFD700; font-weight: 700; font-size: 20px;">Resultado: CPL de R$ 8,00</p>
+            </div>
+        </div>
+        <p style="text-align: center; width: 100%; margin-top: 20px; font-size: 20px;"><strong>Moral:</strong> "Bonito" não vende. O que vende é "Conexão" e "Clareza".</p>
+    </div>
+</div>
+
+<!-- Slide 18: Two_Column_Tiled_Text (NEW - Case A/B VSL) -->
+<div class="slide-container" id="slide18">
+    <h2 class="slide-title">Case Teste A/B: VSL vs. Vídeo Oficial</h2>
+    <div class="content-area">
+        <div class="two-column tiled">
+            <div>
+                <h3>Anúncio A (Vídeo Oficial)</h3>
+                <p>Produção cinematográfica, com trilha sonora, mostrando o produto.</p>
+                <p style="color: #FFD700; font-weight: 700; font-size: 20px;">Resultado: 5 Vendas</p>
+            </div>
+            <div>
+                <h3>Anúncio B (VSL)</h3>
+                <p>Video Sales Letter (VSL). Tela preta, letras brancas, narração focada na "dor" e na "solução".</p>
+                <p style="color: #FFD700; font-weight: 700; font-size: 20px;">Resultado: 45 Vendas</p>
+            </div>
+        </div>
+        <p style="text-align: center; width: 100%; margin-top: 20px; font-size: 20px;"><strong>Moral:</strong> A mensagem (Copy) é mais importante que a produção.</p>
+    </div>
+</div>
+
+<!-- Slide 19: Tiled_Text_With_Icons (Era Slide 15) -->
+<div class="slide-container" id="slide19">
+    <h2 class="slide-title"><i class="fa-solid fa-key"></i>Chave 6: Métricas que Realmente Importam</h2>
+    <div class="content-area">
+        <div class="tiled-content">
+            <div class="tile"><div class="icon"><i class="fa-solid fa-hand-pointer"></i></div><h3>CTR (Taxa de Clique)</h3><p>De 100 pessoas que viram, quantas clicaram? <br><strong>Mede se seu ANÚNCIO é bom.</strong></p></div>
+            <div class="tile"><div class="icon"><i class="fa-solid fa-money-bill-wave"></i></div><h3>CPC (Custo por Clique)</h3><p>Quanto você pagou por cada "visita"? <br><strong>Mede o "preço da vitrine".</strong></p></div>
+            <div class="tile"><div class="icon"><i class="fa-solid fa-sack-dollar"></i></div><h3>CPA (Custo por Aquisição)</h3><p>Quanto custou cada VENDA ou cada CONVERSA no WhatsApp? <br><strong>Essa é a métrica mais importante.</strong></p></div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 20: Section_Title (NEW) -->
+<div class="slide-container" id="slide20">
+    <div class="section-title-layout">
+        <hr>
+        <h2 style="color: #FFD700;"><i class="fa-solid fa-key" style="margin-right: 20px; font-size: 50px;"></i>Chave 7: O Ciclo da Otimização</h2>
+        <p>Tráfego não é "ligar e esquecer". É um ciclo de análise e melhoria.</p>
+    </div>
+</div>
+
+<!-- Slide 21: Image_Right_Text_Left (NEW - Case Rose) -->
+<div class="slide-container" id="slide21">
+    <h2 class="slide-title">Case de Otimização: "O Caso da Rose"</h2>
+    <div class="content-area">
+        <div class="two-column">
+            <div>
+                <div>
+                    <h3>O Problema</h3>
+                    <p>Campanhas rodando, cliques caros (CPC alto), poucas conversas (CPA alto).</p>
+                    <h3>O Diagnóstico (O Olho Clínico)</h3>
+                    <p>O problema estava na segmentação e no criativo. Ela estava anunciando para o público errado com a mensagem errada.</p>
+                    <h3 style="color: #FFD700;">A Solução (1 Mês)</h3>
+                    <p>Pausamos os públicos frios, focamos 100% no público quente (Chave 4) com um anúncio de oferta direta (Chave 5). O CPA caiu 70%.</p>
+                </div>
+            </div>
+            <div>
+                <div class="embed-placeholder">
+                    <h3>[ Espaço para seu Print ]<br>(Gráfico Antes/Depois - Caso Rose)</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 22: Styled_Bullet_Points (NEW - Otimização) -->
+<div class="slide-container" id="slide22">
+    <h2 class="slide-title">O que fazer com os números? (O Ciclo)</h2>
+    <div class="content-area">
+        <div class="bullet-list">
+            <ul>
+                <li><i class="fa-solid fa-arrow-down-wide-short"></i> <strong>Se o CTR está baixo...</strong><br>Seu anúncio (foto/texto) está ruim. Troque o criativo. (Chave 5)</li>
+                <li><i class="fa-solid fa-comments-dollar"></i> <strong>Se o CTR está alto, mas o CPA (venda) está alto...</strong><br>As pessoas clicam mas não compram. O problema está no seu destino (Praça/Preço). (Chave 1)</li>
+                <li><i class="fa-solid fa-user-check"></i> <strong>Se a campanha está boa (CPA baixo)...</strong><br>Não mexa! Aumente o orçamento dela aos poucos (15% por dia).</li>
+                <li><i class="fa-solid fa-chart-pie"></i> <strong>Como gerar relatórios?</strong><br>Foque em mostrar: Gasto (Investimento) vs. Retorno (Faturamento/Leads). É só isso que importa.</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 23: Styled_Bullet_Points (Era Slide 21) -->
+<div class="slide-container" id="slide23">
+    <h2 class="slide-title">Resumo Rápido (O que fazer amanhã)</h2>
+    <div class="content-area">
+        <div class="bullet-list">
+            <ul>
+                <li><i class="fa-solid fa-house-chimney"></i> <strong>1. Arrume a "Casa":</strong> Verifique seus 4 Ps. Seu atendimento no WhatsApp está rápido? (Chave 1)</li>
+                <li><i class="fa-solid fa-fire-flame-curved"></i> <strong>2. Foque no Público QUENTE:</strong> Crie um público de quem visitou seu perfil ou te mandou DM. (Chave 4)</li>
+                <li><i class="fa-brands fa-whatsapp"></i> <strong>3. Use o Objetivo de MENSAGENS:</strong> É o melhor para lojistas locais sem site. (Chave 3)</li>
+                <li><i class="fa-solid fa-chart-line"></i> <strong>4. Meça o Custo por Venda (CPA):</strong> Gastei R$ 50 e vendi R$ 500? Ótimo! (Chave 6)</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 24: Highlighted_Numbers (Era Slide 22) -->
+<div class="slide-container" id="slide24">
+    <h2 class="slide-title">O Desafio da Semana</h2>
+    <div class="content-area">
+        <div class="two-column highlight-numbers-layout">
+            <div>
+                <div class="number">R$ 50</div>
+                <div class="number-label">Seu Primeiro Teste Real</div>
+            </div>
+            <div>
+                <h3>Mão na Massa</h3>
+                <p>Meu desafio para vocês: esta semana, peguem R$ 50.</p>
+                <p>Criem uma campanha com objetivo de <strong>MENSAGENS (WhatsApp)</strong> para o seu <strong>PÚBLICO QUENTE</strong> (visitantes do perfil 30d) e ofereçam algo de valor.</p>
+                <p>Depois, me contem o resultado.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 25: Q&A (Era Slide 23) -->
+<div class="slide-container" id="slide25">
+    <div class="qa-layout">
+        <h2>Perguntas?</h2>
+        <p>Obrigado pela sua atenção.</p>
+        <div class="contact-info">
+            [Seu Instagram/Contato]
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
+```
